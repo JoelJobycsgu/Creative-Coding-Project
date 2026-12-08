@@ -22,7 +22,6 @@ void setup() {
   Socials = new int[data.length-1];
   Information = new int[data.length-1];
   Total = new int[data.length-1];
-
   // Reads the CSV data from the file
   for (int i = 1; i<data.length; i++) {
     String[] token = split(data[i], ',');
@@ -96,7 +95,33 @@ void draw() {
       }
     }
   }
+  // X-Axis minute labels
+  fill(0);
+  textSize(12);
+  textAlign(CENTER);
   
+  float s;
+  int step;
+  int maxMin;
+  
+  if(showTotal){
+    s = 1.7;             // Same scale as the total bars
+    step = 50;           // Labels: 0, 50, 100, 150, 200, 250
+    maxMin = 250;
+  } else {
+    s = 7;               // same scale as the single day bars
+    step = 15;           // labels: 0, 15, 30, 45, 60
+    maxMin = 60;
+  }
+  for (int m = 0; m <= maxMin; m += step) {
+    float x = 76 + m * s;    // 76 is where the bars start
+    line(x, 505, x, 510);    // small tick mark under the axis
+    text(m, x, 525);         // the minute number
+  }
+
+  text("Minutes", 290, 550); // X-axis title
+  textAlign(LEFT);
+    
 } 
 
 void keyPressed() {
